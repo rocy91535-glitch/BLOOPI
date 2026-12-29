@@ -35,7 +35,11 @@ jobs:
           mkdir -p extracted-project
           unzip -q "$ZIP_FILE" -d extracted-project
 
-          SETTINGS_FILE="$(find extracted-project -type f \\( -name 'settings.gradle.kts' -o -name 'settings.gradle' \\) -print -quit)"
+          SETTINGS_FILE="$(find extracted-project -type f -name 'settings.gradle.kts' -print -quit)"
+          if [ -z "$SETTINGS_FILE" ]; then
+            SETTINGS_FILE="$(find extracted-project -type f -name 'settings.gradle' -print -quit)"
+          fi
+
           if [ -z "$SETTINGS_FILE" ]; then
             echo "The ZIP does not contain settings.gradle.kts or settings.gradle."
             echo "ZIP contents:"
